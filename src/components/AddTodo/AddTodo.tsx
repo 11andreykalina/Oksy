@@ -1,17 +1,15 @@
 import React, { useState } from 'react';
+import { useDispatch } from 'react-redux';
 import * as S from './AddTodo.styles';
-import { useTodos } from '../../contexts/TodoContext';
-
-
-
+import type { AppDispatch } from '../../store';
+import { addTodo } from '../../store/todoSlice';
 
 const AddTodo: React.FC = () => {
-  
-  const { addTodo } = useTodos();
+  const dispatch = useDispatch<AppDispatch>();
   const [text, setText  ] = useState('');
   const [error, setError] = useState('');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
     if (!text.trim()) {
@@ -19,7 +17,7 @@ const AddTodo: React.FC = () => {
       return;
     }
       
-addTodo(text)
+    await dispatch(addTodo(text.trim()));
     setError('');
     setText('');
   };
